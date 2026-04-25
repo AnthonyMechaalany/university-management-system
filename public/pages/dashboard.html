@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>University MS — Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body class="app-page">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-icon">🎓</div>
+      <span>University MS</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="dashboard">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a href="#" class="nav-item" data-section="departments">
+        <span class="nav-icon">🏛️</span> Departments
+      </a>
+      <a href="#" class="nav-item" data-section="courses">
+        <span class="nav-icon">📚</span> Courses
+      </a>
+      <a href="#" class="nav-item" data-section="students">
+        <span class="nav-icon">🎓</span> Students
+      </a>
+      <a href="#" class="nav-item" data-section="audit">
+        <span class="nav-icon">📋</span> Audit Logs
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="user-avatar">U</div>
+        <div>
+          <div class="user-name" id="user-name">Loading...</div>
+          <div class="user-role" id="user-role">role</div>
+        </div>
+      </div>
+      <button class="btn-logout" id="logout-btn" title="Logout">⏻</button>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <div class="topbar">
+      <h2 class="page-title" id="page-title">Dashboard</h2>
+      <button class="btn btn-primary hidden" id="add-btn">+ Add New</button>
+    </div>
+
+    <!-- Toast notifications -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- ── Dashboard section ── -->
+    <section id="section-dashboard" class="section active">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🏛️</div>
+          <div class="stat-info">
+            <div class="stat-num" id="stat-departments">—</div>
+            <div class="stat-label">Departments</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-info">
+            <div class="stat-num" id="stat-courses">—</div>
+            <div class="stat-label">Courses</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎓</div>
+          <div class="stat-info">
+            <div class="stat-num" id="stat-students">—</div>
+            <div class="stat-label">Students</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📋</div>
+          <div class="stat-info">
+            <div class="stat-num" id="stat-logs">—</div>
+            <div class="stat-label">Audit Entries</div>
+          </div>
+        </div>
+      </div>
+      <div class="recent-section">
+        <h3>Recent activity</h3>
+        <div id="recent-logs" class="log-list"></div>
+      </div>
+    </section>
+
+    <!-- ── Departments section ── -->
+    <section id="section-departments" class="section">
+      <div id="dept-cards" class="cards-grid"></div>
+    </section>
+
+    <!-- ── Courses section ── -->
+    <section id="section-courses" class="section">
+      <div id="course-cards" class="cards-grid"></div>
+    </section>
+
+    <!-- ── Students section ── -->
+    <section id="section-students" class="section">
+      <div class="search-bar">
+        <input type="text" id="student-search" placeholder="Search by name or student ID…"/>
+      </div>
+      <div id="student-cards" class="cards-grid"></div>
+    </section>
+
+    <!-- ── Audit Logs section ── -->
+    <section id="section-audit" class="section">
+      <div class="filter-bar">
+        <select id="log-entity-filter">
+          <option value="">All entities</option>
+          <option value="Department">Department</option>
+          <option value="Course">Course</option>
+          <option value="Student">Student</option>
+        </select>
+        <select id="log-action-filter">
+          <option value="">All actions</option>
+          <option value="CREATE">CREATE</option>
+          <option value="UPDATE">UPDATE</option>
+          <option value="DELETE">DELETE</option>
+        </select>
+        <button class="btn btn-secondary" id="log-filter-btn">Filter</button>
+      </div>
+      <div id="audit-table-wrap" class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Entity</th><th>ID</th><th>Action</th><th>By</th><th>Note</th><th>Date</th></tr></thead>
+          <tbody id="audit-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Modal ── -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Add</h3>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
